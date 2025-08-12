@@ -1,0 +1,30 @@
+let nomes = [];
+let medias = [];
+
+for (let i = 0; i < 7; i++) {
+  let nome = prompt(`Digite o nome do aluno ${i + 1}:`);
+  nomes.push(nome);
+
+  let media = parseFloat(prompt(`Digite a média final de ${nome}:`));
+  while (isNaN(media) || media < 0 || media > 10) {
+    media = parseFloat(prompt(`Valor inválido! Digite novamente a média final de ${nome}:`));
+  }
+  medias.push(media);
+}
+
+let indiceMaiorMedia = 0;
+for (let i = 1; i < medias.length; i++) {
+  if (medias[i] > medias[indiceMaiorMedia]) {
+    indiceMaiorMedia = i;
+  }
+}
+
+console.log(`\nAluno com maior média: ${nomes[indiceMaiorMedia]} (${medias[indiceMaiorMedia]})`);
+
+console.log("\nAlunos que precisarão fazer exame final:");
+for (let i = 0; i < 7; i++) {
+  if (medias[i] < 7) {
+    let notaNecessaria = (5 * 2) - medias[i]; // Fórmula invertida
+    console.log(`${nomes[i]} precisa tirar pelo menos ${notaNecessaria.toFixed(2)} no exame final`);
+  }
+}

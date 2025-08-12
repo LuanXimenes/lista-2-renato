@@ -1,0 +1,50 @@
+let nomes = [];
+let salarios = [];
+let tempos = [];
+
+for (let i = 0; i < 5; i++) {
+  let nome = prompt(`Digite o nome do funcionário ${i + 1}:`);
+  nomes.push(nome);
+
+  let salario = parseFloat(prompt(`Digite o salário de ${nome}:`));
+  while (isNaN(salario) || salario <= 0) {
+    salario = parseFloat(prompt(`Valor inválido! Digite novamente o salário de ${nome}:`));
+  }
+  salarios.push(salario);
+
+  let tempo = parseInt(prompt(`Digite o tempo de serviço (anos) de ${nome}:`));
+  while (isNaN(tempo) || tempo < 0) {
+    tempo = parseInt(prompt(`Valor inválido! Digite novamente o tempo de serviço (anos) de ${nome}:`));
+  }
+  tempos.push(tempo);
+}
+
+console.log("\nFuncionários sem aumento:");
+for (let i = 0; i < 5; i++) {
+  let tempoMaior5 = tempos[i] > 5;
+  let salarioMenor800 = salarios[i] < 800;
+
+  if (!tempoMaior5 && !salarioMenor800) {
+    console.log(nomes[i]);
+  }
+}
+
+console.log("\nFuncionários com aumento:");
+for (let i = 0; i < 5; i++) {
+  let tempoMaior5 = tempos[i] > 5;
+  let salarioMenor800 = salarios[i] < 800;
+  let aumento = 0;
+
+  if (tempoMaior5 && salarioMenor800) {
+    aumento = 0.35; // 35%
+  } else if (tempoMaior5) {
+    aumento = 0.25; // 25%
+  } else if (salarioMenor800) {
+    aumento = 0.15; // 15%
+  }
+
+  if (aumento > 0) {
+    let novoSalario = salarios[i] * (1 + aumento);
+    console.log(`${nomes[i]} - Novo salário: R$ ${novoSalario.toFixed(2)}`);
+  }
+}

@@ -1,0 +1,33 @@
+let gabarito = [];
+let alunos = [];
+let notas = [];
+let aprovados = 0;
+
+console.log("Digite o gabarito da prova (8 questões):");
+for (let i = 0; i < 8; i++) {
+  let resposta = prompt(`Digite a resposta correta da questão ${i + 1} (A, B, C, D ou E):`).toUpperCase();
+  while (!["A", "B", "C", "D", "E"].includes(resposta)) {
+    resposta = prompt(`Resposta inválida! Digite novamente a questão ${i + 1}:`).toUpperCase();
+  }
+  gabarito.push(resposta);
+}
+
+for (let i = 0; i < 10; i++) {
+  let numeroAluno = prompt(`Digite o número do aluno ${i + 1}:`);
+  let respostasAluno = [];
+  let nota = 0;
+
+  for (let j = 0; j < 8; j++) {
+    let resp = prompt(`Aluno ${numeroAluno} - Resposta da questão ${j + 1}:`).toUpperCase();
+    while (!["A", "B", "C", "D", "E"].includes(resp)) {
+      resp = prompt(`Resposta inválida! Digite novamente a questão ${j + 1}:`).toUpperCase();
+    }
+    respostasAluno.push(resp);
+
+    if (resp === gabarito[j]) {
+      nota++;
+    }
+  }
+
+  alunos.push({ numero: numeroAluno, respostas: respostasAluno });
+  not

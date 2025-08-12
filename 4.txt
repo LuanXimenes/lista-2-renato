@@ -1,0 +1,42 @@
+let codigos = [];
+let estoques = [];
+
+for (let i = 0; i < 10; i++) {
+  let codigo = parseInt(prompt(`Digite o código do produto ${i + 1}:`));
+  while (isNaN(codigo) || codigo <= 0) {
+    codigo = parseInt(prompt(`Código inválido! Digite novamente o código do produto ${i + 1}:`));
+  }
+  codigos.push(codigo);
+
+  let estoque = parseInt(prompt(`Digite o estoque disponível do produto ${codigo}:`));
+  while (isNaN(estoque) || estoque < 0) {
+    estoque = parseInt(prompt(`Valor inválido! Digite novamente o estoque do produto ${codigo}:`));
+  }
+  estoques.push(estoque);
+}
+
+while (true) {
+  let codigoCliente = parseInt(prompt("Digite o código do cliente (0 para encerrar):"));
+  if (codigoCliente === 0) break;
+
+  let codigoProduto = parseInt(prompt("Digite o código do produto desejado:"));
+  let quantidade = parseInt(prompt("Digite a quantidade desejada:"));
+
+  let indiceProduto = codigos.indexOf(codigoProduto);
+  if (indiceProduto === -1) {
+    console.log("Código inexistente.");
+    continue;
+  }
+
+  if (quantidade <= estoques[indiceProduto]) {
+    console.log("Pedido atendido. Obrigado e volte sempre!");
+    estoques[indiceProduto] -= quantidade; // Atualizar estoque
+  } else {
+    console.log("Não temos estoque suficiente dessa mercadoria.");
+  }
+}
+
+console.log("\nEstoque final:");
+for (let i = 0; i < codigos.length; i++) {
+  console.log(`Produto ${codigos[i]} - Estoque: ${estoques[i]}`);
+}

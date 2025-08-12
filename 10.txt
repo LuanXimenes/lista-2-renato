@@ -1,0 +1,42 @@
+let A = [];
+let B = [];
+
+for (let i = 0; i < 10; i++) {
+  let num = parseInt(prompt(`Digite o ${i + 1}º número do vetor A:`));
+  while (isNaN(num)) {
+    num = parseInt(prompt(`Valor inválido! Digite novamente o ${i + 1}º número do vetor A:`));
+  }
+  A.push(num);
+}
+
+for (let i = 0; i < 5; i++) {
+  let num = parseInt(prompt(`Digite o ${i + 1}º número do vetor B (divisor):`));
+  while (isNaN(num) || num === 0) { // divisor não pode ser zero
+    num = parseInt(prompt(`Valor inválido! Digite novamente o ${i + 1}º número do vetor B (divisor):`));
+  }
+  B.push(num);
+}
+
+console.log("Num", A.join(" "));
+console.log("Pos", Array.from({ length: A.length }, (_, i) => i + 1).join(" "));
+
+console.log("Divis", B.join(" "));
+console.log("Pos", Array.from({ length: B.length }, (_, i) => i + 1).join(" "));
+
+for (let i = 0; i < A.length; i++) {
+  let numero = A[i];
+  let divisoresEncontrados = [];
+
+  for (let j = 0; j < B.length; j++) {
+    if (numero % B[j] === 0) {
+      divisoresEncontrados.push(`Divisível por ${B[j]} na posição ${j + 1}`);
+    }
+  }
+
+  console.log(`\nNúmero ${numero}`);
+  if (divisoresEncontrados.length > 0) {
+    divisoresEncontrados.forEach(msg => console.log(msg));
+  } else {
+    console.log("Não possui divisores no segundo vetor");
+  }
+}

@@ -1,0 +1,24 @@
+let numeros = [];
+
+function ehPrimo(num) {
+  if (num < 2) return false;
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false;
+  }
+  return true;
+}
+
+for (let i = 0; i < 9; i++) {
+  let valor = parseInt(prompt(`Digite o número inteiro ${i + 1}:`));
+  while (isNaN(valor)) {
+    valor = parseInt(prompt(`Valor inválido! Digite novamente o número inteiro ${i + 1}:`));
+  }
+  numeros.push(valor);
+}
+
+console.log("Números primos e suas posições no vetor:");
+for (let i = 0; i < numeros.length; i++) {
+  if (ehPrimo(numeros[i])) {
+    console.log(`Número ${numeros[i]} na posição ${i}`);
+  }
+}

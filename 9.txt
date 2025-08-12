@@ -1,0 +1,24 @@
+let A = [];
+let B = [];
+
+for (let i = 0; i < 20; i++) {
+  let valorA = prompt(`Digite o caractere ${i + 1} do vetor A:`) || "";
+  A.push(valorA);
+
+  let valorB = prompt(`Digite o caractere ${i + 1} do vetor B:`) || "";
+  B.push(valorB);
+}
+
+console.log("Antes da troca:");
+console.log("A:", A);
+console.log("B:", B);
+
+for (let i = 0; i < 20; i++) {
+  let temp = A[i];
+  A[i] = B[19 - i];
+  B[19 - i] = temp;
+}
+
+console.log("\nDepois da troca:");
+console.log("A:", A);
+console.log("B:", B);

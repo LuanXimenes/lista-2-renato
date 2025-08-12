@@ -1,0 +1,40 @@
+let nomes = [];
+let vendas = [];
+let comissoes = [];
+let valoresReceber = [];
+
+for (let i = 0; i < 10; i++) {
+  let nome = prompt(`Digite o nome do vendedor ${i + 1}:`);
+  nomes.push(nome);
+
+  let totalVendas = parseFloat(prompt(`Digite o total de vendas de ${nome}:`));
+  while (isNaN(totalVendas) || totalVendas < 0) {
+    totalVendas = parseFloat(prompt(`Valor inválido! Digite novamente o total de vendas de ${nome}:`));
+  }
+  vendas.push(totalVendas);
+
+  let percentual = parseFloat(prompt(`Digite o percentual de comissão (%) de ${nome}:`));
+  while (isNaN(percentual) || percentual < 0) {
+    percentual = parseFloat(prompt(`Valor inválido! Digite novamente o percentual de comissão (%) de ${nome}:`));
+  }
+  comissoes.push(percentual);
+}
+
+for (let i = 0; i < 10; i++) {
+  let valor = vendas[i] * (comissoes[i] / 100);
+  valoresReceber.push(valor);
+}
+
+console.log("\nRelatório de comissões:");
+for (let i = 0; i < 10; i++) {
+  console.log(`${nomes[i]} - Comissão: R$ ${valoresReceber[i].toFixed(2)}`);
+}
+
+let totalVendasGeral = vendas.reduce((soma, v) => soma + v, 0);
+console.log(`\nTotal de vendas da loja: R$ ${totalVendasGeral.toFixed(2)}`);
+
+let indiceMaior = valoresReceber.indexOf(Math.max(...valoresReceber));
+let indiceMenor = valoresReceber.indexOf(Math.min(...valoresReceber));
+
+console.log(`\nMaior comissão: ${nomes[indiceMaior]} - R$ ${valoresReceber[indiceMaior].toFixed(2)}`);
+console.log(`Menor comissão: ${nomes[indiceMenor]} - R$ ${valoresReceber[indiceMenor].toFixed(2)}`);
